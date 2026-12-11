@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planet Fitness | Judgement Free Zone</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    /* ---------- Planet Fitness colours (named colours only) ---------- */
+    html { scroll-padding-top: 80px; }
+    .bg-pf-dark   { background-color: indigo; }
+    .bg-pf-purple { background-color: rebeccapurple; }
+    .bg-pf-tint   { background-color: lavender; }
+    .text-pf-purple { color: rebeccapurple; }
+    .btn-pf-purple { background-color: rebeccapurple; border-color: rebeccapurple; color: white; }
+    .btn-pf-purple:hover { background-color: mediumpurple; border-color: mediumpurple; color: white; }
+    .hero {
+      background: radial-gradient(circle at 85% 20%, mediumpurple 0, transparent 45%),
+                  linear-gradient(135deg, indigo, rebeccapurple);
+    }
+    .sign { transform: rotate(4deg); box-shadow: 10px 10px 0 indigo; max-width: 320px; }
+    .tile-icon { font-size: 3rem; line-height: 1; }
+    .pic { height: 140px; font-size: 3.5rem; }
+    .plan-black { background: linear-gradient(160deg, black, indigo); }
+    details summary { cursor: pointer; }
+
+    /* ---------- Page switching with CSS only ---------- */
+    /* Every section is hidden; the one named in the address (#membership etc.) is shown */
+    .view { display: none; }
+    .view:target,
+    .view:has(:target) { display: block; }
+    /* Home shows when nothing is targeted */
+    body:not(:has(:target)) #home { display: block; }
+
+    /* ---------- Highlight the current menu tab ---------- */
+    body:not(:has(:target)) .navbar a[href="#home"],
+    body:has(#home:target) .navbar a[href="#home"],
+    body:has(#membership:target) .navbar a[href="#membership"],
+    body:has(#join:target) .navbar a[href="#membership"],
+    body:has(#why-choosing-us:target) .navbar a[href="#why-choosing-us"],
+    body:has(#store:target) .navbar a[href="#store"] {
+      background: gold;
+      color: indigo !important;
+      border-radius: 50rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand navbar-dark bg-pf-dark border-bottom border-warning border-4 sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#home">
+      <span class="badge bg-warning text-dark me-1">PF</span> Planet Fitness
+    </a>
+    <ul class="navbar-nav ms-auto flex-row flex-wrap gap-1">
+      <li class="nav-item"><a class="nav-link px-3" href="#home">Home</a></li>
+      <li class="nav-item"><a class="nav-link px-3" href="#membership">Membership</a></li>
+      <li class="nav-item"><a class="nav-link px-3" href="#why-choosing-us">Why Choosing Us</a></li>
+      <li class="nav-item"><a class="nav-link px-3" href="#store">PF Store</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+<!-- ======================================================= -->
+<!-- ===================== PAGE 1: HOME ==================== -->
+<!-- ======================================================= -->
+<div class="view" id="home">
+
+  <header class="hero text-white py-5">
+    <div class="container py-lg-5">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          <h1 class="display-3 fw-bolder">Work out.<br><span class="text-warning">No judgement.</span></h1>
+          <p class="lead">Planet Fitness is built for first-timers, comeback kids and seasoned lifters alike. Clean clubs, friendly staff and free fitness training, so you can just focus on moving.</p>
+          <div class="d-flex flex-wrap gap-2 mt-4">
+            <a href="#membership" class="btn btn-warning btn-lg rounded-pill fw-bold px-4">Join today</a>
+            <a href="#why-choosing-us" class="btn btn-outline-light btn-lg rounded-pill px-4">See why members stay</a>
+          </div>
+        </div>
+        <div class="col-lg-5 d-flex justify-content-center">
+          <div class="sign bg-warning text-center rounded-5 p-4" aria-hidden="true">
+            <div class="display-1">💪</div>
+            <div class="h2 fw-bolder text-dark">Judgement Free Zone&reg;</div>
+            <div class="fw-semibold text-dark">Lunk alarm included</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="bg-warning py-3">
+    <div class="container">
+      <div class="row text-center text-dark">
+        <div class="col-md-4"><div class="h3 fw-bolder mb-0">Free</div>fitness training for members</div>
+        <div class="col-md-4"><div class="h3 fw-bolder mb-0">24/7</div>access at select clubs</div>
+        <div class="col-md-4"><div class="h3 fw-bolder mb-0">All levels</div>welcome, no experience needed</div>
+      </div>
+    </div>
+  </div>
+
+  <section class="py-5">
+    <div class="container py-3">
+      <div class="mb-4">
+        <h2 class="fw-bolder">Everything you need, nothing you don't</h2>
+        <p class="text-secondary">Pick a zone and start. Each one is set up so you can find your way around without feeling lost.</p>
+      </div>
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+        <div class="col"><div class="card h-100 border-0 text-white bg-pf-purple"><div class="card-body d-flex flex-column"><div class="tile-icon mb-auto pb-5">🏃</div><h3 class="h5 fw-bold">Cardio zone</h3><p class="mb-0">Treadmills, ellipticals, bikes and stair climbers.</p></div></div></div>
+        <div class="col"><div class="card h-100 border-0 text-dark bg-warning"><div class="card-body d-flex flex-column"><div class="tile-icon mb-auto pb-5">🏋️</div><h3 class="h5 fw-bold">Strength area</h3><p class="mb-0">Machines, plate-loaded gear and free weights.</p></div></div></div>
+        <div class="col"><div class="card h-100 border-0 text-white bg-danger"><div class="card-body d-flex flex-column"><div class="tile-icon mb-auto pb-5">🤸</div><h3 class="h5 fw-bold">Functional training</h3><p class="mb-0">Open floor with mats, kettlebells and TRX bands.</p></div></div></div>
+        <div class="col"><div class="card h-100 border-0 text-dark bg-info"><div class="card-body d-flex flex-column"><div class="tile-icon mb-auto pb-5">🧘</div><h3 class="h5 fw-bold">Stretch area</h3><p class="mb-0">A calm corner to cool down and recover.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-pf-tint py-5">
+    <div class="container py-3">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5">
+          <h2 class="fw-bolder">Your first week, step by step</h2>
+          <p class="text-secondary">Not sure where to begin? Follow this simple plan and you will be a regular by Sunday.</p>
+          <a href="#membership" class="btn btn-pf-purple btn-lg rounded-pill px-4">Choose a membership</a>
+        </div>
+        <div class="col-lg-7">
+          <ol class="list-group list-group-numbered shadow-sm">
+            <li class="list-group-item py-3"><strong>Join online or visit your club.</strong> Pick a plan that fits your budget.</li>
+            <li class="list-group-item py-3"><strong>Take the free orientation.</strong> A trainer shows you around.</li>
+            <li class="list-group-item py-3"><strong>Start with 20 to 30 minutes of cardio.</strong> Keep it light.</li>
+            <li class="list-group-item py-3"><strong>Try two or three strength machines.</strong> Focus on good form.</li>
+            <li class="list-group-item py-3"><strong>Stretch, hydrate, repeat.</strong> Come back tomorrow.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5">
+    <div class="container py-3">
+      <h2 class="fw-bolder text-center mb-4">What members say</h2>
+      <div class="row row-cols-1 row-cols-md-3 g-4">
+        <div class="col"><div class="card h-100 border-0 shadow-sm text-center p-3"><div class="card-body"><div class="text-warning fs-4 mb-2"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div><p class="fw-semibold">&ldquo;I was nervous about joining a gym, but everyone here was friendly. I actually look forward to going now.&rdquo;</p><p class="text-secondary mb-0">Sample member</p></div></div></div>
+        <div class="col"><div class="card h-100 border-0 shadow-sm text-center p-3"><div class="card-body"><div class="text-warning fs-4 mb-2"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div><p class="fw-semibold">&ldquo;The free training session showed me how to use every machine. No pressure at all.&rdquo;</p><p class="text-secondary mb-0">Sample member</p></div></div></div>
+        <div class="col"><div class="card h-100 border-0 shadow-sm text-center p-3"><div class="card-body"><div class="text-warning fs-4 mb-2"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div><p class="fw-semibold">&ldquo;Clean, simple and affordable. It is the easiest gym habit I have ever kept.&rdquo;</p><p class="text-secondary mb-0">Sample member</p></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-pf-purple text-white text-center py-5">
+    <div class="container py-3">
+      <h2 class="fw-bolder">Ready when you are</h2>
+      <p class="lead">Compare the Classic and PF Black Card plans and find the one that suits you.</p>
+      <a href="#membership" class="btn btn-warning btn-lg rounded-pill fw-bold px-4 me-2">View memberships</a>
+      <a href="#store" class="btn btn-outline-light btn-lg rounded-pill px-4">Browse the PF Store</a>
+    </div>
+  </section>
+</div>
+
+<!-- ======================================================= -->
+<!-- ================= PAGE 2: MEMBERSHIP ================== -->
+<!-- ======================================================= -->
+<div class="view" id="membership">
+
+  <header class="hero text-white py-5">
+    <div class="container py-3">
+      <h1 class="display-4 fw-bolder">Membership<br><span class="text-warning">Pick your plan.</span></h1>
+      <p class="lead mb-0">Two ways to join, one welcoming gym. Prices and perks vary by club, so the figures below are sample placeholders.</p>
+    </div>
+  </header>
+
+  <section class="py-5">
+    <div class="container py-3">
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="card h-100 border-3 rounded-4 p-2" style="border-color:rebeccapurple">
+            <div class="card-body d-flex flex-column">
+              <h2 class="fw-bolder">Classic Card</h2>
+              <p class="text-secondary">Everything you need to build a routine at your home club.</p>
+              <div class="display-4 fw-bolder">$15 <small class="fs-6 text-secondary fw-semibold">/ month (sample)</small></div>
+              <ul class="list-unstyled my-4">
+                <li class="mb-2"><i class="bi bi-check-circle-fill text-pf-purple me-2"></i>Unlimited access to your home club</li>
+                <li class="mb-2"><i class="bi bi-check-circle-fill text-pf-purple me-2"></i>Free fitness training</li>
+                <li class="mb-2"><i class="bi bi-check-circle-fill text-pf-purple me-2"></i>Cardio, strength and stretch areas</li>
+                <li class="mb-2"><i class="bi bi-check-circle-fill text-pf-purple me-2"></i>Clean locker rooms</li>
+              </ul>
+              <a href="#join" class="btn btn-pf-purple btn-lg rounded-pill mt-auto">Join with Classic</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card h-100 plan-black text-white border-warning border-3 rounded-4 p-2 position-relative">
+            <span class="badge bg-warning text-dark position-absolute top-0 end-0 translate-middle-y me-4 fs-6">Most perks</span>
+            <div class="card-body d-flex flex-column">
+              <h2 class="fw-bolder">PF Black Card&reg;</h2>
+              <p class="text-white-50">More clubs, more recovery and a workout partner on us.</p>
+              <div class="display-4 fw-bolder">$30 <small class="fs-6 text-white-50 fw-semibold">/ month (sample)</small></div>
+              <ul class="list-unstyled my-4">
+                <li class="mb-2"><i class="bi bi-check-circle-fill text-warning me-2"></i>Access to all clubs</li>
+                <li class="mb-2"><i class="bi bi-check-circle-fill text-warning me-2"></i>Bring a guest each visit</li>
+                <li class="mb-2"><i class="bi bi-check-circle-fill text-warning me-2"></i>Massage chairs and tanning*</li>
+                <li class="mb-2"><i class="bi bi-check-circle-fill text-warning me-2"></i>Hydromassage and Total Body Enhancement*</li>
+                <li class="mb-2"><i class="bi bi-check-circle-fill text-warning me-2"></i>Everything in Classic</li>
+              </ul>
+              <a href="#join" class="btn btn-warning btn-lg rounded-pill fw-bold mt-auto">Join with Black Card</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="small text-secondary mt-3 mb-0">*Amenities vary by location.</p>
+    </div>
+  </section>
+
+  <section class="bg-pf-tint py-5">
+    <div class="container py-3">
+      <h2 class="fw-bolder mb-4">Compare the plans side by side</h2>
+      <div class="table-responsive rounded-4 shadow-sm">
+        <table class="table table-striped align-middle mb-0">
+          <thead class="table-dark"><tr><th>Feature</th><th>Classic</th><th>PF Black Card</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Sample monthly price</th><td>$15</td><td>$30</td></tr>
+            <tr><th scope="row">Unlimited home club access</th><td><i class="bi bi-check-lg text-success"></i></td><td><i class="bi bi-check-lg text-success"></i></td></tr>
+            <tr><th scope="row">Free fitness training</th><td><i class="bi bi-check-lg text-success"></i></td><td><i class="bi bi-check-lg text-success"></i></td></tr>
+            <tr><th scope="row">Access to all clubs</th><td><i class="bi bi-x-lg text-danger"></i></td><td><i class="bi bi-check-lg text-success"></i></td></tr>
+            <tr><th scope="row">Bring a guest</th><td><i class="bi bi-x-lg text-danger"></i></td><td><i class="bi bi-check-lg text-success"></i></td></tr>
+            <tr><th scope="row">Massage chairs and tanning*</th><td><i class="bi bi-x-lg text-danger"></i></td><td><i class="bi bi-check-lg text-success"></i></td></tr>
+            <tr><th scope="row">Hydromassage*</th><td><i class="bi bi-x-lg text-danger"></i></td><td><i class="bi bi-check-lg text-success"></i></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5">
+    <div class="container py-3">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5">
+          <h2 class="fw-bolder">How to join</h2>
+          <p class="text-secondary">You can be inside a club in a few minutes.</p>
+        </div>
+        <div class="col-lg-7">
+          <ol class="list-group list-group-numbered shadow-sm">
+            <li class="list-group-item py-3"><strong>Select your plan.</strong> Classic or PF Black Card.</li>
+            <li class="list-group-item py-3"><strong>Find your nearest club.</strong> Check hours and amenities.</li>
+            <li class="list-group-item py-3"><strong>Complete the sign-up form.</strong> Takes about two minutes.</li>
+            <li class="list-group-item py-3"><strong>Pick up your key tag.</strong> Then start training.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-pf-tint py-5" id="join">
+    <div class="container py-3">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5">
+          <h2 class="fw-bolder">Tell us about you</h2>
+          <p class="text-secondary">This demo form does not send data anywhere. In a real site it would connect to a sign-up service.</p>
+        </div>
+        <div class="col-lg-7">
+          <form class="card card-body p-4 rounded-4 shadow-sm" action="#membership" method="get">
+            <div class="mb-3"><label for="name" class="form-label fw-semibold">Full name</label><input type="text" class="form-control" id="name" name="name" placeholder="Your name"></div>
+            <div class="mb-3"><label for="email" class="form-label fw-semibold">Email</label><input type="email" class="form-control" id="email" name="email" placeholder="you@example.com"></div>
+            <div class="mb-3"><label for="plan" class="form-label fw-semibold">Plan</label>
+              <select class="form-select" id="plan" name="plan"><option>Classic Card</option><option>PF Black Card</option></select></div>
+            <div class="mb-3"><label for="notes" class="form-label fw-semibold">Your fitness goals</label><textarea class="form-control" id="notes" name="notes" rows="3"></textarea></div>
+            <button type="submit" class="btn btn-pf-purple btn-lg rounded-pill">Send my details</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5">
+    <div class="container py-3" style="max-width:820px">
+      <h2 class="fw-bolder mb-4">Questions, answered</h2>
+      <details class="border rounded-3 p-3 mb-2 bg-white" open>
+        <summary class="fw-bold">Can I upgrade later?</summary>
+        <p class="mt-2 mb-0">Yes. Members can generally upgrade from Classic to PF Black Card at their club.</p>
+      </details>
+      <details class="border rounded-3 p-3 mb-2 bg-white">
+        <summary class="fw-bold">Do I need experience?</summary>
+        <p class="mt-2 mb-0">No. A fitness trainer can show you around and help you build a starter routine.</p>
+      </details>
+      <details class="border rounded-3 p-3 mb-2 bg-white">
+        <summary class="fw-bold">Are prices the same everywhere?</summary>
+        <p class="mt-2 mb-0">No. Pricing and fees differ by location, so check with your local club.</p>
+      </details>
+    </div>
+  </section>
+</div>
+
+<!-- ======================================================= -->
+<!-- ============== PAGE 3: WHY CHOOSING US ================ -->
+<!-- ======================================================= -->
+<div class="view" id="why-choosing-us">
+
+  <header class="hero text-white py-5">
+    <div class="container py-3">
+      <h1 class="display-4 fw-bolder">Why choosing us<br><span class="text-warning">Six good reasons.</span></h1>
+      <p class="lead mb-0">Here is what members tell us makes Planet Fitness feel different from other gyms.</p>
+    </div>
+  </header>
+
+  <section class="py-5">
+    <div class="container py-3">
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        <div class="col"><div class="card h-100 border-0 shadow-sm"><div class="pic d-flex align-items-center justify-content-center bg-pf-purple rounded-top">🙌</div><div class="card-body"><h3 class="h5 fw-bold">A truly judgement free zone</h3><p class="mb-0 text-secondary">Everyone deserves a place to work out without feeling watched or compared. Our staff and culture support every fitness level.</p></div></div></div>
+        <div class="col"><div class="card h-100 border-0 shadow-sm"><div class="pic d-flex align-items-center justify-content-center bg-warning rounded-top">💰</div><div class="card-body"><h3 class="h5 fw-bold">Affordable memberships</h3><p class="mb-0 text-secondary">Fitness should not break the bank. Our plans are budget friendly, with options for different needs.</p></div></div></div>
+        <div class="col"><div class="card h-100 border-0 shadow-sm"><div class="pic d-flex align-items-center justify-content-center bg-danger rounded-top">🎓</div><div class="card-body"><h3 class="h5 fw-bold">Beginner-friendly support</h3><p class="mb-0 text-secondary">New to exercise? Free fitness training helps you learn the equipment and build a routine you can stick to.</p></div></div></div>
+        <div class="col"><div class="card h-100 border-0 shadow-sm"><div class="pic d-flex align-items-center justify-content-center bg-info rounded-top">✨</div><div class="card-body"><h3 class="h5 fw-bold">Clean, comfortable clubs</h3><p class="mb-0 text-secondary">From machines to locker rooms, we work hard to keep every club tidy and inviting.</p></div></div></div>
+        <div class="col"><div class="card h-100 border-0 shadow-sm"><div class="pic d-flex align-items-center justify-content-center bg-success rounded-top">🕒</div><div class="card-body"><h3 class="h5 fw-bold">Convenient locations and hours</h3><p class="mb-0 text-secondary">Many clubs and flexible hours make it easier to fit workouts into a busy schedule.</p></div></div></div>
+        <div class="col"><div class="card h-100 border-0 shadow-sm"><div class="pic d-flex align-items-center justify-content-center bg-primary rounded-top">🏅</div><div class="card-body"><h3 class="h5 fw-bold">Variety of equipment</h3><p class="mb-0 text-secondary">Cardio, strength, stretching and functional training, all under one roof.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-pf-tint py-5">
+    <div class="container py-3">
+      <h2 class="fw-bolder mb-4">Planet Fitness vs. a typical gym</h2>
+      <div class="table-responsive rounded-4 shadow-sm">
+        <table class="table table-striped align-middle mb-0">
+          <thead class="table-dark"><tr><th>Category</th><th>Planet Fitness</th><th>Typical gym</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Atmosphere</th><td>Welcoming, non-intimidating</td><td>Can feel competitive</td></tr>
+            <tr><th scope="row">Cost</th><td>Budget friendly</td><td>Often higher</td></tr>
+            <tr><th scope="row">Beginner help</th><td>Free fitness training</td><td>Often paid personal training</td></tr>
+            <tr><th scope="row">Membership style</th><td>Simple options</td><td>Varies</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small text-secondary mt-3 mb-0">General comparison for demo purposes only.</p>
+    </div>
+  </section>
+
+  <section class="bg-pf-dark text-white py-5">
+    <div class="container py-3">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <h2 class="fw-bolder">Our community promise</h2>
+          <p class="text-white-50">The gym only works if everyone feels safe in it. This is what we hold ourselves to.</p>
+        </div>
+        <div class="col-lg-6">
+          <ul class="list-unstyled fs-5 fw-semibold mb-0">
+            <li class="mb-3"><i class="bi bi-star-fill text-warning me-3"></i>Respect for every member</li>
+            <li class="mb-3"><i class="bi bi-star-fill text-warning me-3"></i>Zero tolerance for gym-shaming</li>
+            <li><i class="bi bi-star-fill text-warning me-3"></i>Support for all goals, big or small</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-pf-purple text-white text-center py-5">
+    <div class="container py-3">
+      <h2 class="fw-bolder">Convinced? Pick a plan.</h2>
+      <a href="#membership" class="btn btn-warning btn-lg rounded-pill fw-bold px-4 mt-2">View memberships</a>
+    </div>
+  </section>
+</div>
+
+<!-- ======================================================= -->
+<!-- ================== PAGE 4: PF STORE =================== -->
+<!-- ======================================================= -->
+<div class="view" id="store">
+
+  <header class="hero text-white py-5">
+    <div class="container py-3">
+      <h1 class="display-4 fw-bolder">PF Store<br><span class="text-warning">Gear up.</span></h1>
+      <p class="lead mb-0">Sample apparel and accessories for your next workout. This is a demo store: items and prices are placeholders and there is no checkout.</p>
+    </div>
+  </header>
+
+  <section class="py-5">
+    <div class="container py-3">
+      <h2 class="fw-bolder mb-4">Apparel</h2>
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+        <div class="col"><div class="card h-100 shadow-sm border-0"><div class="pic d-flex align-items-center justify-content-center bg-primary-subtle rounded-top">👕</div><div class="card-body"><h3 class="h6 fw-bold">Classic Logo Tee</h3><p class="small text-secondary">Soft cotton tee with the PF logo.</p></div><div class="card-footer bg-white border-0 d-flex justify-content-between align-items-center"><span class="fw-bolder text-pf-purple fs-5">$19.99</span><span class="badge text-bg-light">Apparel</span></div></div></div>
+        <div class="col"><div class="card h-100 shadow-sm border-0"><div class="pic d-flex align-items-center justify-content-center bg-warning-subtle rounded-top">🎽</div><div class="card-body"><h3 class="h6 fw-bold">Performance Tank</h3><p class="small text-secondary">Lightweight, breathable training tank.</p></div><div class="card-footer bg-white border-0 d-flex justify-content-between align-items-center"><span class="fw-bolder text-pf-purple fs-5">$22.99</span><span class="badge text-bg-light">Apparel</span></div></div></div>
+        <div class="col"><div class="card h-100 shadow-sm border-0"><div class="pic d-flex align-items-center justify-content-center bg-danger-subtle rounded-top">🧥</div><div class="card-body"><h3 class="h6 fw-bold">Zip-Up Hoodie</h3><p class="small text-secondary">Warm layer for before and after workouts.</p></div><div class="card-footer bg-white border-0 d-flex justify-content-between align-items-center"><span class="fw-bolder text-pf-purple fs-5">$39.99</span><span class="badge text-bg-light">Apparel</span></div></div></div>
+        <div class="col"><div class="card h-100 shadow-sm border-0"><div class="pic d-flex align-items-center justify-content-center bg-info-subtle rounded-top">🩳</div><div class="card-body"><h3 class="h6 fw-bold">Training Shorts</h3><p class="small text-secondary">Stretchy, quick-dry shorts.</p></div><div class="card-footer bg-white border-0 d-flex justify-content-between align-items-center"><span class="fw-bolder text-pf-purple fs-5">$24.99</span><span class="badge text-bg-light">Apparel</span></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-pf-tint py-5">
+    <div class="container py-3">
+      <h2 class="fw-bolder mb-4">Accessories</h2>
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+        <div class="col"><div class="card h-100 shadow-sm border-0"><div class="pic d-flex align-items-center justify-content-center bg-success-subtle rounded-top">🧴</div><div class="card-body"><h3 class="h6 fw-bold">Water Bottle</h3><p class="small text-secondary">Reusable 24 oz bottle to stay hydrated.</p></div><div class="card-footer bg-white border-0 d-flex justify-content-between align-items-center"><span class="fw-bolder text-pf-purple fs-5">$12.99</span><span class="badge text-bg-light">Accessory</span></div></div></div>
+        <div class="col"><div class="card h-100 shadow-sm border-0"><div class="pic d-flex align-items-center justify-content-center bg-primary-subtle rounded-top">🎒</div><div class="card-body"><h3 class="h6 fw-bold">Gym Duffel Bag</h3><p class="small text-secondary">Roomy bag with a separate shoe pocket.</p></div><div class="card-footer bg-white border-0 d-flex justify-content-between align-items-center"><span class="fw-bolder text-pf-purple fs-5">$34.99</span><span class="badge text-bg-light">Accessory</span></div></div></div>
+        <div class="col"><div class="card h-100 shadow-sm border-0"><div class="pic d-flex align-items-center justify-content-center bg-warning-subtle rounded-top">🧣</div><div class="card-body"><h3 class="h6 fw-bold">Sweat Towel</h3><p class="small text-secondary">Quick-dry microfiber towel.</p></div><div class="card-footer bg-white border-0 d-flex justify-content-between align-items-center"><span class="fw-bolder text-pf-purple fs-5">$9.99</span><span class="badge text-bg-light">Accessory</span></div></div></div>
+        <div class="col"><div class="card h-100 shadow-sm border-0"><div class="pic d-flex align-items-center justify-content-center bg-danger-subtle rounded-top">🧢</div><div class="card-body"><h3 class="h6 fw-bold">Logo Cap</h3><p class="small text-secondary">Adjustable cap for outdoor runs.</p></div><div class="card-footer bg-white border-0 d-flex justify-content-between align-items-center"><span class="fw-bolder text-pf-purple fs-5">$16.99</span><span class="badge text-bg-light">Accessory</span></div></div></div>
+        <div class="col"><div class="card h-100 shadow-sm border-0"><div class="pic d-flex align-items-center justify-content-center bg-info-subtle rounded-top">🔒</div><div class="card-body"><h3 class="h6 fw-bold">Combination Lock</h3><p class="small text-secondary">Keep your locker secure.</p></div><div class="card-footer bg-white border-0 d-flex justify-content-between align-items-center"><span class="fw-bolder text-pf-purple fs-5">$7.99</span><span class="badge text-bg-light">Accessory</span></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5">
+    <div class="container py-3">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5">
+          <h2 class="fw-bolder">Gift ideas</h2>
+          <p class="text-secondary">Not sure what to pick? These bundles work for most gym-goers.</p>
+        </div>
+        <div class="col-lg-7">
+          <ul class="list-group shadow-sm">
+            <li class="list-group-item py-3"><i class="bi bi-gift-fill text-pf-purple me-2"></i>Water bottle + sweat towel</li>
+            <li class="list-group-item py-3"><i class="bi bi-gift-fill text-pf-purple me-2"></i>Hoodie + logo cap</li>
+            <li class="list-group-item py-3"><i class="bi bi-gift-fill text-pf-purple me-2"></i>Duffel bag starter kit</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-pf-purple text-white text-center py-5">
+    <div class="container py-3">
+      <h2 class="fw-bolder">Members get more</h2>
+      <p class="lead">Join first, then gear up. Compare plans to see what is included.</p>
+      <a href="#membership" class="btn btn-warning btn-lg rounded-pill fw-bold px-4">View memberships</a>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-pf-dark text-white-50 py-4 border-top border-warning border-4">
+  <div class="container">
+    <div class="row g-3">
+      <div class="col-md-8">
+        <h3 class="h6 text-white">Planet Fitness</h3>
+        <p class="small mb-1">Demo website built for practice. Prices, perks and store items are placeholders; confirm real details with your local club.</p>
+        <p class="small mb-0">&copy; 2026 Planet Fitness Demo</p>
+      </div>
+      <div class="col-md-4">
+        <h3 class="h6 text-white">Explore</h3>
+        <ul class="list-unstyled small mb-0">
+          <li><a class="link-light text-decoration-none" href="#home">Home</a></li>
+          <li><a class="link-light text-decoration-none" href="#membership">Membership</a></li>
+          <li><a class="link-light text-decoration-none" href="#why-choosing-us">Why Choosing Us</a></li>
+          <li><a class="link-light text-decoration-none" href="#store">PF Store</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
